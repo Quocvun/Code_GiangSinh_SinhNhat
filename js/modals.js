@@ -132,7 +132,12 @@ export function initModals(scene, audioEl, { onUnlockBirthday, onGoBirthday } = 
       <p class="surprise-desc" style="margin-bottom:6px">${NAMES[name]}</p>
       <p class="surprise-desc" id="relay-count" style="font-size:2.2rem;font-weight:800;color:#ffd878">${n}</p>
       <button type="button" class="primary-btn" id="relay-go">Vào ngay ›</button>`);
-    const go = () => { clearRelayBoxes(); openGame(name); };
+    const go = () => {
+      clearRelayBoxes();
+      // Game 2 cũng phải chọn 1 trong 3 chế độ trước khi vào
+      if (name === 'santa') pickMode(name, () => openGame(name));
+      else openGame(name);
+    };
     box.querySelector('#relay-go').onclick = go;
     transTimer = setInterval(() => {
       n -= 1;
@@ -213,18 +218,18 @@ export function initModals(scene, audioEl, { onUnlockBirthday, onGoBirthday } = 
     closeAllModals();
     if (from === 0) { results = {}; wins = {}; pts = {}; }
     idx = from;
-    if (from === 0) pickMode(() => openGame(ORDER[idx]));
+    if (from === 0) pickMode(ORDER[idx], () => openGame(ORDER[idx]));
     else openGame(ORDER[idx]);
   }
 
   // Bảng chọn độ khó cho game 1 và 2 (0 = dễ, 1 = thường, 2 = khó)
-  function pickMode(done) {
+  function pickMode(name, done) {
     if (document.getElementById('mode-pick')) return;
     const ov = document.createElement('div');
     ov.id = 'mode-pick';
     ov.style.cssText = 'position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:rgba(5,8,28,.88)';
     const btn = (m, name, desc, col) => `<button type="button" data-m="${m}" style="display:block;width:100%;margin:10px 0;padding:14px;border:0;border-radius:16px;background:${col};color:#10142b;font:700 1.15rem system-ui,sans-serif;cursor:pointer">${name}<br><small style="font-weight:400">${desc}</small></button>`;
-    ov.innerHTML = `<div style="width:min(320px,86vw);text-align:center;color:#fff;font-family:system-ui,sans-serif"><h3>Chọn độ khó</h3>${btn(0, 'Dễ', 'Thong thả, nhiều cơ hội', '#8ff0b5')}${btn(1, 'Thường', 'Vừa sức', '#ffe08a')}${btn(2, 'Khó', 'Nhanh và gắt', '#ff9a9a')}</div>`;
+    ov.innerHTML = `<div style="width:min(320px,86vw);text-align:center;color:#fff;font-family:system-ui,sans-serif"><h3>${NAMES[name]}</h3><p>Chọn 1 trong 3 chế độ để vào chơi</p>${btn(0, 'Dễ', 'Thong thả, nhiều cơ hội', '#8ff0b5')}${btn(1, 'Thường', 'Vừa sức', '#ffe08a')}${btn(2, 'Khó', 'Nhanh và gắt', '#ff9a9a')}</div>`;
     ov.addEventListener('click', (e) => {
       const b = e.target.closest('[data-m]');
       if (!b) return;

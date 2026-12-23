@@ -59,6 +59,7 @@ function goToBirthday() {
 }
 
 btnGotoBday.addEventListener('click', goToBirthday);
+btnGotoGame.textContent = '🎮 Vào chơi game';
 
 function getStageLabel(p) {
   if (p < 11) return '';
@@ -74,7 +75,7 @@ function getTopHint() {
 
 function getSubtitleSpec(p) {
   if (p < 4) return { key: 'none', text: '' };
-  if (p >= 98) return { key: 'done', text: 'Bấm “Bước vào” để tiếp tục' };
+  if (p >= 98) return { key: 'done', text: '🎮 Đến phần chơi game rồi! Bấm “Vào chơi game” nhé' };
   if (p < 11) return { key: 'a', text: 'Merry Christmas 🎄' };
   if (p < 45) return { key: 'b', text: 'Noel xanh · ' + Math.round(p) + '%' };
   if (p < 64) return { key: 'c', text: 'Chạm sao băng để ước' };
