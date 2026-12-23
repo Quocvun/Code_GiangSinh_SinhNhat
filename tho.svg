@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="bgc" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#ffe5f1"/>
+      <stop offset="100%" stop-color="#ffb3d1"/>
+    </radialGradient>
+  </defs>
+  <circle cx="100" cy="100" r="95" fill="url(#bgc)"/>
+  <!-- Confetti -->
+  <circle cx="38" cy="48" r="5" fill="#ff6fa5"/>
+  <circle cx="164" cy="52" r="5" fill="#ffc857"/>
+  <circle cx="44" cy="150" r="4" fill="#6ec6ff"/>
+  <circle cx="158" cy="146" r="5" fill="#3fbf8f"/>
+  <!-- Bunny Ears -->
+  <ellipse cx="75" cy="52" rx="14" ry="38" transform="rotate(-10 75 52)" fill="#ffffff" stroke="#f0d5e2" stroke-width="3"/>
+  <ellipse cx="76" cy="54" rx="7" ry="26" transform="rotate(-10 76 54)" fill="#ff9fb8"/>
+  <ellipse cx="125" cy="52" rx="14" ry="38" transform="rotate(10 125 52)" fill="#ffffff" stroke="#f0d5e2" stroke-width="3"/>
+  <ellipse cx="124" cy="54" rx="7" ry="26" transform="rotate(10 124 54)" fill="#ff9fb8"/>
+  <!-- Party Hat -->
+  <polygon points="100,14 82,58 118,58" fill="#ff6fa5"/>
+  <circle cx="100" cy="14" r="6" fill="#ffe08a"/>
+  <!-- Bunny Head & Body -->
+  <ellipse cx="100" cy="154" rx="38" ry="30" fill="#ffffff"/>
+  <circle cx="100" cy="106" r="42" fill="#ffffff" stroke="#f0d5e2" stroke-width="3"/>
+  <!-- Happy Eyes & Cheeks -->
+  <path d="M78 102 Q84 95 90 102" fill="none" stroke="#3a1450" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M110 102 Q116 95 122 102" fill="none" stroke="#3a1450" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="74" cy="114" r="7" fill="#ff9fb8" opacity="0.7"/>
+  <circle cx="126" cy="114" r="7" fill="#ff9fb8" opacity="0.7"/>
+  <ellipse cx="100" cy="112" rx="5" ry="3.5" fill="#ff6fa5"/>
+  <path d="M92 119 Q100 126 108 119" fill="none" stroke="#3a1450" stroke-width="3" stroke-linecap="round"/>
+  <!-- Paws -->
+  <ellipse cx="64" cy="142" rx="11" ry="8" transform="rotate(-30 64 142)" fill="#ffffff" stroke="#f0d5e2" stroke-width="2"/>
+  <ellipse cx="136" cy="142" rx="11" ry="8" transform="rotate(30 136 142)" fill="#ffffff" stroke="#f0d5e2" stroke-width="2"/>
+</svg>

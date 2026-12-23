@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Một món quà Giáng Sinh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Music (Jingle Bells instrumental from user upload) -->
+  <audio id="bg-music" src="khong-loi-jingle-bells.mp3" preload="auto" loop></audio>
+
+  <!-- ==================== PHASE 1: LOCK SCREEN ==================== -->
+  <section id="lock-screen" class="lock-screen">
+    <!-- Aurora + Bokeh backdrop layer for Lock Screen -->
+    <div class="lock-aurora" aria-hidden="true"></div>
+    <canvas id="lock-bg-canvas" class="lock-bg-canvas"></canvas>
+
+    <!-- String of Christmas lights at top -->
+    <div class="fairy-lights" id="fairy-lights" aria-hidden="true"></div>
+
+    <!-- Moon & Santa Sleigh -->
+    <div class="sky-moon-wrap" aria-hidden="true">
+      <div class="full-moon"></div>
+      <div class="santa-sleigh" id="santa-sleigh">
+        <svg viewBox="0 0 220 55" class="sleigh-svg">
+          <!-- Sleigh + Santa silhouette -->
+          <g fill="#12172b" opacity="0.88">
+            <!-- Reindeer 1 (lead, with red nose) -->
+            <path d="M196 31 c2-5 5-8 8-8 c1-3 3-5 5-5 c1 0 1 2 0 3 c2 0 4 2 4 4 c0 2-2 3-4 3 l-3 2 l1 9 l-2 1 l-1-7 l-5 1 l-2 7 l-2-1 l1-6 l-4-1 l-1 6 l-2-1 z" />
+            <path d="M204 18 l-2-5 M204 15 l3-3 M206 18 l2-5" stroke="#12172b" stroke-width="1.4" stroke-linecap="round" fill="none" />
+            <!-- Rudolph red nose -->
+            <circle cx="213.5" cy="24.5" r="2.1" fill="#ff3b4e" />
+            <circle cx="213.5" cy="24.5" r="4.5" fill="#ff3b4e" opacity="0.35" />
+
+            <!-- Reindeer 2 -->
+            <path d="M162 32 c2-5 5-8 8-8 c1-3 3-5 5-5 c1 0 1 2 0 3 c2 0 4 2 4 4 c0 2-2 3-4 3 l-3 2 l1 9 l-2 1 l-1-7 l-5 1 l-2 7 l-2-1 l1-6 l-4-1 l-1 6 l-2-1 z" />
+            <path d="M170 19 l-2-5 M170 16 l3-3" stroke="#12172b" stroke-width="1.3" stroke-linecap="round" fill="none" />
+
+            <!-- Reindeer 3 -->
+            <path d="M128 33 c2-5 5-8 8-8 c1-3 3-5 5-5 c1 0 1 2 0 3 c2 0 4 2 4 4 c0 2-2 3-4 3 l-3 2 l1 9 l-2 1 l-1-7 l-5 1 l-2 7 l-2-1 l1-6 l-4-1 l-1 6 l-2-1 z" />
+            <path d="M136 20 l-2-5 M136 17 l3-3" stroke="#12172b" stroke-width="1.3" stroke-linecap="round" fill="none" />
+
+            <!-- Harness lines -->
+            <path d="M104 36 Q145 34 205 27" stroke="#12172b" stroke-width="0.9" fill="none" opacity="0.7" />
+
+            <!-- Sleigh + Santa -->
+            <path d="M62 43 Q80 46 105 42 Q112 41 114 37" stroke="#12172b" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            <path d="M65 39 L67 43 M96 39 L94 43" stroke="#12172b" stroke-width="2" />
+            <path d="M58 28 Q68 29 73 25 L103 28 Q106 36 99 39 L66 39 Q59 36 58 28 Z" />
+            <!-- Santa & Gift sack -->
+            <circle cx="84" cy="18" r="5" />
+            <path d="M78 24 Q85 20 91 26 L93 33 L77 33 Z" />
+            <path d="M81 14 Q84 7 90 12 Z" />
+            <ellipse cx="70" cy="26" rx="7" ry="6" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Lock Screen Main Content -->
+    <div class="lock-content">
+      <header class="lock-header">
+        <div class="vn-day-pill">🎄 Noel Sài Gòn · 25/12 🎂</div>
+        <h1 class="lock-title">Một món quà<br />Giáng Sinh</h1>
+        <p class="lock-subtitle">Có một điều bất ngờ đang chờ bạn bên trong...</p>
+      </header>
+
+      <!-- Gift Box -->
+      <div class="gift-stage" id="gift-stage">
+        <div class="gift-light-beam" id="gift-light-beam"></div>
+        <div class="gift-box" id="gift-box">
+          <!-- Lid -->
+          <div class="gift-lid" id="gift-lid">
+            <div class="gift-bow">
+              <span class="bow-loop bow-left"></span>
+              <span class="bow-loop bow-right"></span>
+              <span class="bow-tail bow-tail-l"></span>
+              <span class="bow-tail bow-tail-r"></span>
+              <span class="bow-knot"></span>
+            </div>
+            <div class="lid-top"></div>
+            <div class="lid-front">
+              <span class="lid-ribbon-v"></span>
+            </div>
+          </div>
+          <!-- Box Body -->
+          <div class="gift-body">
+            <div class="box-ribbon-v"></div>
+            <div class="box-pattern"></div>
+            <!-- Padlock -->
+            <div class="gift-padlock" id="gift-padlock">
+              <div class="padlock-shackle"></div>
+              <div class="padlock-body">
+                <div class="padlock-keyhole"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+      </div>
+
+      <!-- Passcode Glass Card Section -->
+      <div class="passcode-area" id="passcode-area">
+        <div class="passcode-card">
+          <div class="pass-label">Nhập mật khẩu mở quà</div>
+          <div class="pass-subhint">Gợi ý: ngày Noel &amp; sinh nhật (2512) hoặc 4 số bất kỳ</div>
+          <div class="pass-stars" id="pass-stars" aria-label="Passcode progress">
+            <span class="star" data-idx="0">★</span>
+            <span class="star" data-idx="1">★</span>
+            <span class="star" data-idx="2">★</span>
+            <span class="star" data-idx="3">★</span>
+          </div>
+
+          <div class="ornament-keypad" id="ornament-keypad">
+            <button type="button" class="ornament-btn color-red" data-digit="1"><span class="orn-cap"></span><span class="orn-num">1</span></button>
+            <button type="button" class="ornament-btn color-green" data-digit="2"><span class="orn-cap"></span><span class="orn-num">2</span></button>
+            <button type="button" class="ornament-btn color-blue" data-digit="3"><span class="orn-cap"></span><span class="orn-num">3</span></button>
+
+            <button type="button" class="ornament-btn color-red" data-digit="4"><span class="orn-cap"></span><span class="orn-num">4</span></button>
+            <button type="button" class="ornament-btn color-gold" data-digit="5"><span class="orn-cap"></span><span class="orn-num">5</span></button>
+            <button type="button" class="ornament-btn color-blue" data-digit="6"><span class="orn-cap"></span><span class="orn-num">6</span></button>
+
+            <button type="button" class="ornament-btn color-purple" data-digit="7"><span class="orn-cap"></span><span class="orn-num">7</span></button>
+            <button type="button" class="ornament-btn color-green" data-digit="8"><span class="orn-cap"></span><span class="orn-num">8</span></button>
+            <button type="button" class="ornament-btn color-blue" data-digit="9"><span class="orn-cap"></span><span class="orn-num">9</span></button>
+
+            <span class="ornament-spacer"></span>
+            <button type="button" class="ornament-btn color-gold" data-digit="0"><span class="orn-cap"></span><span class="orn-num">0</span></button>
+            <button type="button" class="ornament-btn color-slate" data-action="back" aria-label="Xóa"><span class="orn-cap"></span><span class="orn-num orn-back"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg></span></button>
+          </div>
+        </div>
+        <button type="button" class="gate-enter hidden" id="gate-enter">🎄 Bước vào không gian Noel ›</button>
+      </div>
+    </div>
+
+    <!-- Bottom Vietnam Noel Skyline (Phố xóm đạo Sài Gòn + Nhà thờ Đức Bà + Đèn ông sao + Cây thông) -->
+    <div class="snow-landscape" aria-hidden="true">
+      <svg viewBox="0 0 540 165" preserveAspectRatio="xMidYMax meet" class="landscape-svg">
+        <defs>
+          <linearGradient id="hillBack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2a3566" />
+            <stop offset="100%" stop-color="#131c3a" />
+          </linearGradient>
+          <linearGradient id="vnBrick" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d25849" />
+            <stop offset="60%" stop-color="#9e3934" />
+            <stop offset="100%" stop-color="#5d2028" />
+          </linearGradient>
+          <linearGradient id="streetGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#41528a" />
+            <stop offset="100%" stop-color="#1a2445" />
+          </linearGradient>
+          <radialGradient id="winGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff9d6" />
+            <stop offset="65%" stop-color="#ffd166" />
+            <stop offset="100%" stop-color="#ff9f33" />
+          </radialGradient>
+          <radialGradient id="bokehWarm" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="rgba(255,215,120,0.42)" />
+            <stop offset="100%" stop-color="rgba(255,215,120,0)" />
+          </radialGradient>
+        </defs>
+
+        <!-- Warm Saigon street horizon glow -->
+        <circle cx="135" cy="115" r="70" fill="url(#bokehWarm)" />
+        <circle cx="385" cy="118" r="65" fill="url(#bokehWarm)" />
+
+        <!-- City skyline silhouettes -->
+        <path d="M0 112 Q120 88 270 104 T540 98 L540 165 L0 165 Z" fill="url(#hillBack)" />
+        <g fill="#192446" opacity="0.78">
+          <rect x="148" y="88" width="22" height="38" rx="2" />
+          <rect x="176" y="74" width="26" height="52" rx="2" />
+          <rect x="332" y="82" width="24" height="44" rx="2" />
+          <rect x="364" y="90" width="20" height="36" rx="2" />
+          <rect x="182" y="82" width="4" height="4" fill="#ffd878" opacity="0.7" />
+          <rect x="190" y="90" width="4" height="4" fill="#ffd878" opacity="0.6" />
+          <rect x="340" y="90" width="4" height="4" fill="#ffd878" opacity="0.7" />
+        </g>
+
+        <!-- Nhà thờ Đức Bà Sài Gòn (Left) -->
+        <g transform="translate(8, 22)">
+          <rect x="36" y="64" width="68" height="58" fill="url(#vnBrick)" />
+          <polygon points="36,64 104,64 70,44" fill="#a84036" />
+          <rect x="18" y="42" width="24" height="80" fill="url(#vnBrick)" />
+          <rect x="98" y="42" width="24" height="80" fill="url(#vnBrick)" />
+          <polygon points="20,42 40,42 30,6" fill="#92342c" />
+          <polygon points="100,42 120,42 110,6" fill="#92342c" />
+          <path d="M30 6V-3M25 2H35 M110 6V-3M105 2H115" stroke="#ffe599" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="70" cy="76" r="9" fill="url(#winGlow)" />
+          <circle cx="70" cy="76" r="14" fill="#ffd166" opacity="0.22" />
+          <rect x="26" y="56" width="8" height="16" rx="4" fill="url(#winGlow)" />
+          <rect x="106" y="56" width="8" height="16" rx="4" fill="url(#winGlow)" />
+          <rect x="26" y="82" width="8" height="16" rx="4" fill="url(#winGlow)" />
+          <rect x="106" y="82" width="8" height="16" rx="4" fill="url(#winGlow)" />
+          <path d="M61 122v-18a9 9 0 0 1 18 0v18z" fill="url(#winGlow)" />
+        </g>
+
+        <!-- Glowing Saigon xóm đạo street -->
+        <path d="M0 132 Q150 122 290 134 T540 128 L540 165 L0 165 Z" fill="url(#streetGlow)" />
+        <!-- Đèn ông sao & dây đèn xóm đạo -->
+        <path d="M138 110 Q275 124 432 108" fill="none" stroke="#ffd878" stroke-width="1.2" opacity="0.55" />
+        <g>
+          <line x1="168" y1="112" x2="168" y2="136" stroke="#2d395c" stroke-width="2" />
+          <polygon points="168,100 171,107 178,107 172,111 174,118 168,114 162,118 164,111 158,107 165,107" fill="#ffe082" />
+          <circle cx="168" cy="110" r="14" fill="#ffd878" opacity="0.25" />
+
+          <line x1="398" y1="114" x2="398" y2="136" stroke="#2d395c" stroke-width="2" />
+          <polygon points="398,102 401,109 408,109 402,113 404,120 398,116 392,120 394,113 388,109 395,109" fill="#ff9fb8" />
+          <circle cx="398" cy="112" r="14" fill="#ff9fb8" opacity="0.25" />
+        </g>
+
+        <!-- Right Christmas Tree -->
+        <g transform="translate(432, 34)">
+          <rect x="43" y="96" width="10" height="14" fill="#4d2c1e" />
+          <polygon points="48,28 8,98 88,98" fill="#1e4933" />
+          <polygon points="48,18 16,74 80,74" fill="#23573d" />
+          <polygon points="48,8 25,48 71,48" fill="#2b6a4b" />
+          <path d="M35,34 Q50,42 62,36 M26,56 Q48,68 72,58 M16,80 Q50,94 82,82" stroke="#ffe599" stroke-width="1.4" fill="none" opacity="0.7" />
+          <circle cx="42" cy="34" r="2.2" fill="#fff7cc" />
+          <circle cx="56" cy="40" r="2.2" fill="#ff7c7c" />
+          <circle cx="34" cy="58" r="2.3" fill="#8fffb0" />
+          <circle cx="58" cy="62" r="2.3" fill="#fff7cc" />
+          <circle cx="28" cy="82" r="2.4" fill="#8cd2ff" />
+          <circle cx="50" cy="86" r="2.4" fill="#fff7cc" />
+          <circle cx="70" cy="82" r="2.4" fill="#ff94c2" />
+          <circle cx="48" cy="6" r="9" fill="#ffffff" opacity="0.4" />
+          <circle cx="48" cy="6" r="4.5" fill="#fffbe6" />
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Transition White/Gold Flash Overlay -->
+  <div id="flash-overlay" class="flash-overlay"></div>
+
+  <!-- ==================== PHASE 2: MAIN 3D EXPERIENCE ==================== -->
+  <main id="experience-screen" class="experience-screen hidden">
+    <!-- Subtle Vietnam Noel Church & Lanterns Horizon -->
+    <div class="vn-aurora-bg" aria-hidden="true"></div>
+    <div class="vn-star-lanterns" aria-hidden="true">
+      <div class="star-lantern sl-left">★</div>
+      <div class="star-lantern sl-right">★</div>
+    </div>
+    <div class="vn-church-bg" aria-hidden="true">
+      <svg viewBox="0 0 560 150" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="vgGlow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+<linearGradient id="vgSnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe2f7"/><stop offset="1" stop-color="#8fa9cf"/></linearGradient></defs>
+<path d="M0 128 Q140 112 280 124 T560 118 V150 H0Z" fill="url(#vgSnow)"/>
+<polygon points="24,36.0 11.8,98.4 36.1,98.4" fill="#123a35"/><polygon points="24,36.0 16.7,45.6 31.3,45.6" fill="#e9f3ff" opacity=".9"/><polygon points="24,55.2 6.4,114.7 41.5,114.7" fill="#123a35"/><polygon points="24,55.2 13.5,64.8 34.5,64.8" fill="#e9f3ff" opacity=".9"/><polygon points="24,74.4 1.0,131.0 47.0,131.0" fill="#123a35"/><polygon points="24,74.4 10.2,84.0 37.8,84.0" fill="#e9f3ff" opacity=".9"/><polygon points="24,93.6 -4.4,147.4 52.4,147.4" fill="#123a35"/><polygon points="24,93.6 7.0,103.2 41.0,103.2" fill="#e9f3ff" opacity=".9"/><rect x="22" y="126" width="4" height="8" fill="#3a2418"/><polygon points="60,76.0 53.2,109.8 66.8,109.8" fill="#123a35"/><polygon points="60,76.0 56.0,81.2 64.0,81.2" fill="#e9f3ff" opacity=".9"/><polygon points="60,86.4 50.2,118.6 69.8,118.6" fill="#123a35"/><polygon points="60,86.4 54.1,91.6 65.8,91.6" fill="#e9f3ff" opacity=".9"/><polygon points="60,96.8 47.2,127.5 72.8,127.5" fill="#123a35"/><polygon points="60,96.8 52.4,102.0 67.7,102.0" fill="#e9f3ff" opacity=".9"/><polygon points="60,107.2 44.2,136.3 75.8,136.3" fill="#123a35"/><polygon points="60,107.2 50.5,112.4 69.5,112.4" fill="#e9f3ff" opacity=".9"/><rect x="58" y="122" width="4" height="8" fill="#3a2418"/><polygon points="536,32.0 523.4,97.0 548.6,97.0" fill="#123a35"/><polygon points="536,32.0 528.4,42.0 543.6,42.0" fill="#e9f3ff" opacity=".9"/><polygon points="536,52.0 517.8,114.0 554.2,114.0" fill="#123a35"/><polygon points="536,52.0 525.1,62.0 546.9,62.0" fill="#e9f3ff" opacity=".9"/><polygon points="536,72.0 512.2,131.0 559.8,131.0" fill="#123a35"/><polygon points="536,72.0 521.7,82.0 550.3,82.0" fill="#e9f3ff" opacity=".9"/><polygon points="536,92.0 506.6,148.0 565.4,148.0" fill="#123a35"/><polygon points="536,92.0 518.4,102.0 553.6,102.0" fill="#e9f3ff" opacity=".9"/><rect x="534" y="126" width="4" height="8" fill="#3a2418"/><polygon points="500,82.0 494.1,111.9 505.9,111.9" fill="#123a35"/><polygon points="500,82.0 496.5,86.6 503.5,86.6" fill="#e9f3ff" opacity=".9"/><polygon points="500,91.2 491.6,119.7 508.4,119.7" fill="#123a35"/><polygon points="500,91.2 494.9,95.8 505.1,95.8" fill="#e9f3ff" opacity=".9"/><polygon points="500,100.4 488.9,127.5 511.1,127.5" fill="#123a35"/><polygon points="500,100.4 493.4,105.0 506.6,105.0" fill="#e9f3ff" opacity=".9"/><polygon points="500,109.6 486.4,135.4 513.6,135.4" fill="#123a35"/><polygon points="500,109.6 491.8,114.2 508.2,114.2" fill="#e9f3ff" opacity=".9"/><rect x="498" y="122" width="4" height="8" fill="#3a2418"/>
+<g>
+<rect x="92" y="88" width="64" height="42" fill="#5b3a2d"/><polygon points="86,90 124,66 162,90" fill="#e9f3ff"/><polygon points="92,90 124,72 156,90" fill="#3d2a24"/>
+<rect x="64" y="64" width="26" height="66" fill="#6a4434"/><polygon points="60,64 77,44 94,64" fill="#e9f3ff"/><polygon points="77,44 82,-2 72,-2" fill="#2d3a58" transform="translate(0 6)"/>
+<polygon points="77,6 80.5,44 73.5,44" fill="#2d3a58"/><path d="M77 6V-3M73.5 0H80.5" stroke="#ffd27a" stroke-width="1.6"/>
+<rect x="71" y="74" width="6" height="10" rx="2.2" fill="#ffd27a"/><rect x="100" y="98" width="5" height="9" rx="2.2" fill="#ffd27a"/><rect x="114" y="98" width="5" height="9" rx="2.2" fill="#ffd27a"/><rect x="128" y="98" width="5" height="9" rx="2.2" fill="#ffd27a"/><rect x="142" y="98" width="5" height="9" rx="2.2" fill="#ffd27a"/><rect x="116" y="110" width="12" height="20" rx="6" fill="#ffd27a"/>
+</g>
+<g>
+<rect x="398" y="92" width="96" height="38" fill="#6a4434"/><polygon points="390,94 446,62 502,94" fill="#e9f3ff"/><polygon points="398,94 446,68 494,94" fill="#3d2a24"/>
+<rect x="410" y="102" width="9" height="12" rx="2.2" fill="#ffd27a"/><rect x="432" y="102" width="9" height="12" rx="2.2" fill="#ffd27a"/><rect x="458" y="102" width="9" height="12" rx="2.2" fill="#ffd27a"/><rect x="478" y="102" width="9" height="12" rx="2.2" fill="#ffd27a"/><rect x="440" y="108" width="12" height="22" rx="2" fill="#ffd27a"/>
+<rect x="462" y="62" width="9" height="16" fill="#4a3028"/>
+</g>
+<circle cx="196" cy="86" r="16" fill="url(#vgGlow)"/><rect x="194.8" y="88" width="2.4" height="44" fill="#1b2233"/><rect x="192" y="80" width="8" height="9" rx="2" fill="#ffd27a"/><circle cx="364" cy="86" r="16" fill="url(#vgGlow)"/><rect x="362.8" y="88" width="2.4" height="44" fill="#1b2233"/><rect x="360" y="80" width="8" height="9" rx="2" fill="#ffd27a"/>
+</svg>
+    </div>
+
+    <canvas id="scene-canvas" class="scene-canvas"></canvas>
+
+    <!-- Top Toolbar -->
+    <header class="top-toolbar-wrap">
+      <nav class="top-toolbar" id="top-toolbar" aria-label="Công cụ tùy chỉnh">
+        <button type="button" class="tool-btn" data-tool="play" id="btn-play">
+          <span class="tool-icon">🎮</span>
+          <span class="tool-label">Chơi</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="photos" id="btn-photos">
+          <span class="tool-icon icon-flower">✿</span>
+          <span class="tool-label">Ảnh</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="nametree" id="btn-nametree">
+          <span class="tool-icon">🎄</span>
+          <span class="tool-label">Cây tên</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="sticker" id="btn-sticker">
+          <span class="tool-icon">🧸</span>
+          <span class="tool-label">Sticker</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="color" id="btn-color">
+          <span class="tool-icon">🎨</span>
+          <span class="tool-label">Màu</span>
+        </button>
+        <button type="button" class="tool-btn" data-tool="music" id="btn-music">
+          <span class="tool-icon icon-note">♪</span>
+          <span class="tool-label">Nhạc</span>
+        </button>
+        <button type="button" class="tool-btn tool-btn-highlight" data-tool="upload" id="btn-upload">
+          <span class="tool-icon">📷</span>
+          <span class="tool-label">Chọn ảnh</span>
+        </button>
+      </nav>
+      <input type="file" id="photo-file-input" accept="image/*" multiple hidden />
+
+      <!-- Top Hint Text -->
+      <div class="top-hint" id="top-hint"></div>
+      <div class="vn-quick-bar">
+        <button type="button" class="vn-chip-btn" id="btn-vn-event">✨ Sự kiện Noel VN</button>
+        <button type="button" class="vn-chip-btn" id="btn-vn-letter">💌 Thư Noel</button>
+      </div>
+    </header>
+
+    <!-- Bottom Subtitle & Timeline Controls -->
+    <footer class="bottom-hud">
+      <div class="subtitle-box" id="subtitle-box">
+        <p class="subtitle-text" id="subtitle-text"></p>
+      </div>
+
+      <div class="cta-row-bottom">
+        <button type="button" class="bday-cta game-cta hidden" id="btn-goto-game">Bước vào ⭐</button>
+        <button type="button" class="bday-cta hidden" id="btn-goto-bday">🎂 Đến sinh nhật Vượng (25/12) ›</button>
+      </div>
+
+      <div class="timeline-bar">
+        <button type="button" class="nav-pill" id="btn-prev">‹ Lùi</button>
+
+        <div class="progress-readout" id="progress-percent">0%</div>
+
+        <div class="slider-wrap" id="slider-wrap">
+          <div class="stage-label" id="stage-label"></div>
+          <div class="slider-track" id="slider-track">
+            <div class="slider-fill" id="slider-fill"></div>
+            <div class="slider-thumb" id="slider-thumb"></div>
+          </div>
+        </div>
+
+        <button type="button" class="nav-pill" id="btn-next">Tiếp ›</button>
+        <button type="button" class="nav-pill nav-pill-play hidden" id="btn-next-game">🎮 Chơi ›</button>
+      </div>
+    </footer>
+
+    <!-- Interactive Item Popover / Surprise Card -->
+    <div id="surprise-modal" class="modal-backdrop hidden">
+      <div class="modal-card surprise-card">
+        <button type="button" class="modal-close" id="close-surprise">✕</button>
+        <div id="surprise-media" class="surprise-media"></div>
+        <h3 id="surprise-title" class="surprise-title"></h3>
+        <p id="surprise-desc" class="surprise-desc"></p>
+      </div>
+    </div>
+
+    <!-- Tool Modals (Color, Name Tree, Sticker, Photos, Mini-Game) -->
+    <div id="tool-modal" class="modal-backdrop hidden">
+      <div class="modal-card tool-modal-card">
+        <button type="button" class="modal-close" id="close-tool-modal">✕</button>
+        <h3 id="tool-modal-title" class="tool-modal-title"></h3>
+        <div id="tool-modal-body" class="tool-modal-body"></div>
+      </div>
+    </div>
+    <!-- Vietnam Noel Letter Modal -->
+    <div id="vn-letter-ov" class="modal-backdrop hidden">
+      <div class="modal-card vn-letter-card">
+        <button type="button" class="modal-close" id="vn-letter-close">✕</button>
+        <h3 class="tool-modal-title">Thư Noel Việt Nam 💌</h3>
+        <p id="vn-letter-text" class="vn-letter-text"></p>
+      </div>
+    </div>
+
+    <!-- Santa Motorbike Delivery Mini-Game -->
+    <div id="santa-game" class="santa-game hidden" aria-label="Trò chơi Santa giao quà">
+      <canvas id="sg-canvas" class="sg-canvas"></canvas>
+      <div class="sg-hud" id="sg-hud">
+        <span class="sg-pill" id="sg-score">🎁 0/18</span>
+        <div class="sg-bar"><i id="sg-bar-fill"></i></div>
+        <span class="sg-pill" id="sg-lives">❤️❤️❤️</span>
+      </div>
+      <button type="button" class="sg-switch-btn" id="sg-switch-mem">🔀 Đổi game</button>
+      <button type="button" class="sg-close" id="sg-close" aria-label="Đóng trò chơi">✕</button>
+      <div class="sg-msg" id="sg-msg"></div>
+      <div class="sg-count" id="sg-count"></div>
+      <div class="sg-end" id="sg-end">
+        <div class="modal-card">
+          <h3 id="sg-end-title" class="tool-modal-title"></h3>
+          <p id="sg-end-desc" class="surprise-desc" style="margin-bottom:16px"></p>
+          <div class="sg-end-actions">
+            <button type="button" class="primary-btn" id="sg-bday" hidden>🎂 Đến sinh nhật Vượng</button>
+            <button type="button" class="primary-btn sg-btn-red" id="sg-again">Chơi lại</button>
+            <button type="button" class="nav-pill" id="sg-skip" hidden>Bỏ qua, qua sinh nhật</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="scene.js"></script>
+  <script src="dot-fx.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
